@@ -16,7 +16,7 @@ O gerador identifica os pagamentos ao clube pelo favorecido e classifica os dema
 
 ## Testar localmente
 
-O histórico exclui os dois Pix de teste de 19/10/2026, uma entrada e uma saída de R$ 0,01.
+O histórico exclui os dois Pix de teste de 19/10/2026, uma entrada e uma saída de R$ 0,01. Em novembro, exclui a mensalidade duplicada de Marco S. de 12/11 e o par de R$ 47,67 de 25/11. A devolução da duplicidade foi confirmada pelo responsável e ocorreu fora do extrato até 28/11. Ao importar o período da devolução, confira sua exclusão para evitar descontá-la novamente.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1

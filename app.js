@@ -6,7 +6,7 @@ const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL
 const nomeMes = new Intl.DateTimeFormat("pt-BR", {
   month: "long", year: "numeric", timeZone: "UTC",
 });
-const periodosParciais = { "2026-11": "até 09/11" };
+const periodosParciais = { "2026-11": "até 28/11" };
 
 function pagantes(lancamentos) {
   return new Set(lancamentos

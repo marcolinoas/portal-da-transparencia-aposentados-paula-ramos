@@ -1,5 +1,43 @@
 [
   {
+    "data": "2026-11-20",
+    "valor_centavos": -4000,
+    "categoria": "Goleiros"
+  },
+  {
+    "data": "2026-11-20",
+    "valor_centavos": -8000,
+    "categoria": "Goleiros"
+  },
+  {
+    "data": "2026-11-20",
+    "valor_centavos": -4000,
+    "categoria": "Goleiros"
+  },
+  {
+    "data": "2026-11-20",
+    "valor_centavos": 8500,
+    "categoria": "Mensalidade do grupo",
+    "pagador": "Philipe P."
+  },
+  {
+    "data": "2026-11-12",
+    "valor_centavos": -70200,
+    "categoria": "Mensalidade da quadra"
+  },
+  {
+    "data": "2026-11-12",
+    "valor_centavos": 8500,
+    "categoria": "Mensalidade do grupo",
+    "pagador": "Victor S."
+  },
+  {
+    "data": "2026-11-10",
+    "valor_centavos": 8500,
+    "categoria": "Mensalidade do grupo",
+    "pagador": "Marco S."
+  },
+  {
     "data": "2026-11-09",
     "valor_centavos": 8500,
     "categoria": "Mensalidade do grupo",

@@ -15,6 +15,13 @@ PIX_DE_TESTE = {
     ("2026-10-19", 1, "transferência recebida pelo pix"),
     ("2026-10-19", -1, "transferência enviada pelo pix"),
 }
+# Devoluções confirmadas pelo responsável pelo caixa. A mensalidade duplicada
+# de Marco S. foi devolvida após o período coberto pelo extrato.
+MOVIMENTACOES_DESCONSIDERADAS = {
+    ("2026-11-12", 8500, "Marco S."),
+    ("2026-11-25", 4767, "Barbara S."),
+    ("2026-11-25", -4767, "Barbara S."),
+}
 CATEGORIAS = (
     ("transferência recebida", "Transferência recebida"),
     ("transferência enviada", "Transferência enviada"),
@@ -72,6 +79,8 @@ def ler_extrato(caminho, identificadores, favorecido_quadra, mensalidade_centavo
             tipo = tipo.casefold()
             contraparte = detalhes.partition(" - ")[0].strip()
             if (data_iso, centavos, tipo) in PIX_DE_TESTE:
+                continue
+            if (data_iso, centavos, abreviar_pagador(contraparte)) in MOVIMENTACOES_DESCONSIDERADAS:
                 continue
 
             registro = {"data": data_iso, "valor_centavos": centavos}
