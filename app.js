@@ -6,7 +6,7 @@ const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL
 const nomeMes = new Intl.DateTimeFormat("pt-BR", {
   month: "long", year: "numeric", timeZone: "UTC",
 });
-const periodosParciais = { "2026-11": "até 28/11" };
+const periodosParciais = { "2026-11": "até 28/11", "2026-12": "até 09/12" };
 
 function pagantes(lancamentos) {
   return new Set(lancamentos
@@ -95,7 +95,7 @@ async function carregar() {
       const mes = filtro.value;
       const lancamentosDoMes = porMes.get(mes);
       exibir(lancamentosDoMes);
-      pendencias.hidden = mes !== "2026-11" || baseOutubro.size === 0;
+      pendencias.hidden = mes <= "2026-10" || baseOutubro.size === 0;
       if (pendencias.hidden) return;
 
       const pagos = pagantes(lancamentosDoMes);
@@ -103,7 +103,7 @@ async function carregar() {
         .filter((nome) => !pagos.has(nome))
         .sort((a, b) => a.localeCompare(b, "pt-BR"));
       resumoPendencias.textContent =
-        `${baseOutubro.size - faltantes.length} de ${baseOutubro.size} pagantes de outubro identificados em novembro.`;
+        `${baseOutubro.size - faltantes.length} de ${baseOutubro.size} pagantes de outubro identificados em ${nomeMes.format(new Date(`${mes}-01T00:00:00Z`))}.`;
       listaPendencias.replaceChildren(...faltantes.map((nome) => {
         const item = document.createElement("li");
         item.textContent = nome;
